@@ -101,6 +101,8 @@ aside{position:sticky;top:calc(var(--deckH) + 26px)}
 .system .isBar .barTag{fill:var(--green)}
 .system .rest path,.system .rest circle{fill:var(--ink)}
 .system .lit .cover{fill:var(--gold)}
+.system .auditionNote .pin{opacity:1}
+.system .auditionNote .cover{fill:var(--gold)}
 .system .isBar .repeatMe{display:none}
 .system .beatLine{fill:var(--gold)}
 .legend{gap:12px 25px;border-top:1px solid #e6ece8;padding-top:16px;margin-top:20px;flex-wrap:wrap}
@@ -372,7 +374,7 @@ function createGrids(){
   }).join('');
 }
 function drawNeck(n,sym){
-  const chord=(mode==='acc'||demo)&&sym, openX=35, frets=[51,131,207,279], ys=i=>32+i*20;
+  const chord=!!sym&&(demo?.type==='chord'||(!demo&&mode==='acc')), openX=35, frets=[51,131,207,279], ys=i=>32+i*20;
   const markers=chord?[...shapes[sym]].reverse():[...staff].map(s=>n[0]===s?n[1]:null);
   const c=(i)=>markers[i]!=null&&markers[i]!=='x';
   let g=`<defs><linearGradient id="wood" gradientTransform="rotate(90)"><stop stop-color="#f8d69c"/><stop offset="0.48" stop-color="#ffe4b2"/><stop offset="1" stop-color="#f3cc8c"/></linearGradient></defs>`;
@@ -466,7 +468,7 @@ function makeSystem(track,list,W){
       let left=j===0?x:isMel?(xp(entries[j-1].t)+xx)*.5:x+width*.5;
       let right=!next?x+width:isMel?(xx+xp(next.t))*.5:x+width*.5;
       const desc=barName(k)+', '+(isMel?noteText(n):prettyChord[n]);
-      hot+=`<g class="hit" tabindex="0" role="button" aria-label="Ab ${desc} spielen" data-seek="${t}" data-track="${track}"><title>${desc}</title>${rect(left+1,0,Math.max(1,right-left-2),ht,'transparent',5)}</g>`;
+      hot+=`<g class="hit" tabindex="0" role="button" aria-label="${isMel?'Ton':'Akkord'} ${desc} anhören" data-seek="${t}" data-track="${track}"><title>${desc} anhören</title>${rect(left+1,0,Math.max(1,right-left-2),ht,'transparent',5)}</g>`;
     }
     x+=width;
   }
@@ -623,24 +625,19 @@ function goHome(){
   pause();killDemo();loopBar=null;position=0;first=true;finished=false;lastSystem=null;lastPaint='';
   if(resume)start();else{paint();reveal(follow==='acc'?$('accRows').firstElementChild:$('melRows').firstElementChild)}
 }
-async function audition(n){
+async function audition(n,type='chord',t=null){
   if(running)pause();killDemo();const id=previewId;
   try{
     await audioReady();if(id!==previewId)return;
-    const ch=channel();demo={ch,n};playSample(ch,n,ac.currentTime+.008,2.1,1.45);
+    const ch=channel();demo={ch,n,type,t};playSample(ch,n,ac.currentTime+.008,2.1,type==='note'?1.24:1.45);
     lastPaint='';paint();
     demoTimer=setTimeout(()=>{if(id===previewId){killDemo();paint()}},2120);
   }catch{errorAudio()}
 }
-function seekNote(t,track){
-  position=timeline();
-  const second=position>=68&&position<128&&t>=4&&t<64;
-  if(loopBar!==null){loopBar=barOf(t);if(!loopBar||t>=64)loopRound=1}
-  position=(second&&loopBar===null)?64+t:t;
-  follow=track;
-  if(track==='acc'&&mode==='mel')selectMode('acc',false);
-  else if(track==='mel'&&mode==='acc')selectMode('mel',false);
-  start();
+function auditionHit(t,track){
+  const event=at(track==='mel'?mel:acc,t);
+  if(!event||event.n==='r')return;
+  audition(event.n,track==='mel'?'note':'chord',t);
 }
 function setTempo(value){
   position=timeline();
@@ -704,14 +701,15 @@ function paint(){
   refreshTime();if(!cache)return;
   const t=first&&position===0?1:localTime(Math.min(127.9999,position));
   const k=barOf(t),m=at(mel,t),c=at(acc,t);
-  const nt=m?m.n:'r',sym=demo?.n||c?.n||null;
+  const nt=m?m.n:'r',sym=demo?.type==='chord'?demo.n:c?.n||null;
   const slot=Math.floor(t);
   const key=[slot,mode,running,first,finished,loopBar,demo?.n,metro,position>=68].join('/');
   if(lastPaint===key)return;
   lastPaint=key;
   const bn=barName(k);
   let title=noteText(nt);
-  if(demo||(mode==='acc'&&sym))title=prettyChord[sym]+' · '+sym;
+  if(demo?.type==='note')title=noteText(demo.n);
+  else if(demo?.type==='chord'||(mode==='acc'&&sym))title=prettyChord[sym]+' · '+sym;
   else if(mode==='acc')title='Zwei Schläge warten';
   $('noteLabel').textContent=title;
   $('barLabel').textContent=demo?'Anhören':bn;
@@ -726,10 +724,10 @@ function paint(){
   $('loop').title=loopBar===null?'Den aktuellen Takt wiederholen':'Wiederholung verlassen';
   const bet=first||finished||demo?-1:Math.floor(((t+4)%8)/2);
   [...$('beat').children].forEach((b,i)=>b.classList.toggle('now',i===bet));
-  drawNeck(mode==='acc'&&!sym?'r':nt,sym);
+  drawNeck(demo?.type==='note'?demo.n:mode==='acc'&&!sym?'r':nt,demo?.type==='note'?null:sym);
   cache.grids.forEach(b=>{
     b.classList.toggle('active',b.dataset.chord===sym&&!demo);
-    b.classList.toggle('audition',b.dataset.chord===demo?.n);
+    b.classList.toggle('audition',demo?.type==='chord'&&b.dataset.chord===demo.n);
   });
   cache.bar.forEach(b=>{
     b.classList.toggle('isBar',Number(b.dataset.bar)===k);
@@ -742,6 +740,7 @@ function paint(){
     for(const node of cache[name]){
       const lit=Number(node.dataset[name])===e?.t;
       node.classList.toggle('lit',lit);
+      node.classList.toggle('auditionNote',demo?.type==='note'&&name==='mel'&&Number(node.dataset[name])===demo.t);
       if(name===follow&&lit)cur=node.closest('svg');
     }
   }
@@ -790,7 +789,7 @@ document.addEventListener('keydown',e=>{
   if($('guide').open)return;
   if(e.key==='Escape'){closeTempo();return}
   if((e.key==='Enter'||e.code==='Space')&&e.target.closest('.hit')){
-    const hit=e.target.closest('.hit');e.preventDefault();seekNote(+hit.dataset.seek,hit.dataset.track);return;
+    const hit=e.target.closest('.hit');e.preventDefault();auditionHit(+hit.dataset.seek,hit.dataset.track);return;
   }
   if(e.target.closest('input,button,a')||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   if(e.code==='Space'){e.preventDefault();toggle()}
@@ -798,7 +797,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   const hit=e.target.closest('.hit');
-  if(hit)seekNote(+hit.dataset.seek,hit.dataset.track);
+  if(hit)auditionHit(+hit.dataset.seek,hit.dataset.track);
 });
 window.addEventListener('pagehide',()=>{if(running)pause();killDemo()});
 createGrids();
