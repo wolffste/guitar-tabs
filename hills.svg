@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a571"/><stop offset=".7" stop-color="#ffe2a1"/></linearGradient>
+ <linearGradient id="valley" x2=".8" y2=".6"><stop stop-color="#baca69"/><stop offset="1" stop-color="#6eaa6c"/></linearGradient>
+ <g id="tree"><path d="M-2 0L-3-37H3L2 0" fill="#303c30"/><path d="M0-15Q-22-12-10-86Q-4-123 0-127Q5-122 11-77Q21-12 0-15" fill="#154a40"/><path d="M0-127Q5-117 11-77Q21-12 0-15Q8-58 0-127" fill="#286556"/></g>
+ <g id="house"><path d="M0 0V-40L24-61 47-40V0" fill="#f3a056"/><path d="M47-40H117V0H47" fill="#ffebae"/><path d="M-6-38L22-65H94L124-38H46L22-57-1-36" fill="#bc4727"/><path d="M46-38H117V-34H46Z" fill="#823825"/><path d="M15 0V-18a8 8 0 0 1 16 0V0M57-28h8v13h-8m19-13h8v13h-8m19-13h8v13h-8" fill="#263f33"/></g>
+ <g id="grass" fill="#124b40"><path d="M0 0Q-25-57-56-61Q-41-33 0 0M0 0Q-34-89-17-110Q-1-85 0 0M0 0Q4-62 32-76Q32-50 0 0"/></g>
+ <g id="poppy"><path d="M0 54Q3 22 0 0" stroke="#1b4335" stroke-width="3" fill="none"/><path d="M0 5C-21 6-29-15-16-16Q-15-28 0-18C19-30 30-7 11 2Z" fill="#ff6137"/><path d="M-6 2Q1-11 7 2Z" fill="#512a21"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V480H0Z"/>
+<circle cx="428" cy="147" r="85" fill="#fff3b2"/>
+<path fill="#fff1bc" d="M16 111h196q-17-13-52-12-9-24-41-15-42-30-63 12-29-1-40 15M488 132h167v-17q-20-10-42-3-23-23-61 1-27-4-35 11Z"/>
+<path d="M242 88q11-3 17 7 2-11 16-14m9 35q8-1 14 6 3-10 14-10m-5-42q7-2 11 4 2-8 12-8" stroke="#234b3e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path fill="#dc8260" d="M0 184Q90 168 160 209L272 160 359 199 400 179 473 202 573 146 640 166V292H0Z"/>
+<path fill="#548878" d="M0 190Q118 143 277 231Q314 195 403 211Q483 209 540 191Q597 174 640 182V324H0Z"/>
+<path fill="#347969" d="M0 234Q160 176 305 244Q366 279 512 231Q584 203 640 214V351H0Z"/>
+<use href="#tree" transform="translate(192 257) scale(.66)"/><use href="#tree" transform="translate(211 257) scale(.85)"/>
+<use href="#house" transform="translate(295 262) scale(.69)"/>
+<use href="#house" transform="translate(230 253) scale(.9)"/>
+<use href="#tree" transform="translate(382 267) scale(.63)"/>
+<path fill="url(#valley)" d="M0 278Q195 218 376 254T640 258V480H0Z"/>
+<path fill="#efb447" d="M0 230Q130 238 217 287Q351 365 640 277V480H0Z"/>
+<path fill="#f9d56d" d="M0 257Q111 264 260 332L0 309ZM0 326L293 352 0 369Z"/>
+<path fill="#498d60" d="M640 236Q442 246 273 327Q183 371 0 336V480H640Z"/>
+<path fill="#fff0b0" d="M255 248Q385 254 382 278C379 297 283 304 299 322C327 353 506 329 482 397L396 408C447 361 260 369 275 322C283 297 366 292 368 277Q370 261 255 248"/>
+<use href="#tree" transform="translate(545 305) scale(1.43)"/><use href="#tree" transform="translate(591 302) scale(1.05)"/>
+<path fill="#216b52" d="M640 281Q553 270 400 321Q538 283 640 300M640 311Q520 295 421 330Q548 309 640 336M640 349Q563 327 462 339Q580 344 640 379Z"/>
+<use href="#tree" transform="translate(76 353) scale(1.6)"/><use href="#tree" transform="translate(120 355) scale(1.08)"/>
+<path fill="#165845" d="M0 313Q201 329 350 403Q516 381 640 346V480H0Z"/>
+<path fill="#103f38" d="M0 361Q149 429 352 418Q521 349 640 387V480H0Z"/>
+<use href="#grass" transform="translate(177 424) rotate(8) scale(.7)"/><use href="#grass" transform="translate(504 448) scale(.75)"/>
+<g><use href="#poppy" transform="translate(26 344) rotate(-17)"/><use href="#poppy" transform="translate(142 377) rotate(-14) scale(.9)"/><use href="#poppy" transform="translate(192 360) rotate(20) scale(.64)"/><use href="#poppy" transform="translate(231 400) scale(.58)"/><use href="#poppy" transform="translate(520 375) rotate(19)"/><use href="#poppy" transform="translate(564 358) rotate(-11) scale(.65)"/><use href="#poppy" transform="translate(611 403) rotate(16) scale(1.2)"/></g>
+</svg>

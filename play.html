@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f2">
+<title>Gitarre · Mein Songbook</title>
+<link rel="icon" href="guitar.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Songbook</a>
+<p id="status" role="status">Lied wird geladen …</p>
+<div id="player" hidden>
+<header>
+ <div class="brand"><img class="guitar" src="guitar.svg" alt="">
+ <div><h1></h1><p id="subtitle"></p></div></div>
+ <nav><button id="help" class="plain" aria-label="Tab-Hilfe öffnen" title="Tab-Hilfe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.8 2.45C12.4 12.4 12 13 12 14m0 3h0" stroke-width="2.2"/></svg><span>Tab-Hilfe</span></button>
+ <a class="pdf" hidden target="_blank" rel="noopener" aria-label="Notenblatt als PDF öffnen" title="Notenblatt als PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Notenblatt</span><em>PDF</em></a></nav>
+</header>
+<section class="deck" aria-label="Wiedergabe">
+ <div class="controls">
+   <div class="transport"><button id="restart" class="icon" aria-label="Zum Anfang" title="Zum Anfang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14" stroke-width="2.6"/><path d="M19.5 4.7v14.6a.8.8 0 0 1-1.24.66L8.7 12.7a.87.87 0 0 1 0-1.4l9.56-7.26a.8.8 0 0 1 1.24.66Z" stroke="none" fill="currentColor"/></svg></button>
+    <button id="play" aria-label="Abspielen" title="Abspielen (Leertaste)"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.1a1.2 1.2 0 0 1 1.8-1L21 11a1.2 1.2 0 0 1 0 2L7.8 20.9A1.2 1.2 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1" stroke="none" fill="currentColor"/><rect x="14" y="3" width="5" height="18" rx="1" stroke="none" fill="currentColor"/></svg></span></button></div>
+   <div class="modes" role="group" aria-label="Was möchtest du hören?">
+    <button data-mode="both" aria-pressed="true">Beides</button>
+    <button data-mode="mel" aria-pressed="false">Melodie</button>
+    <button data-mode="acc" aria-pressed="false">Begleitung</button>
+   </div>
+   <div class="temposet" role="group" aria-label="Tempo">
+   <button id="slower" class="icon" title="Langsamer" aria-label="5 Schläge pro Minute langsamer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" stroke-width="2.3"/></svg></button>
+   <button id="tempo" aria-label="Tempo einstellen" title="Tempo einstellen" aria-expanded="false"><span id="bpm">80</span> BPM</button>
+   <button id="faster" class="icon" title="Schneller" aria-label="5 Schläge pro Minute schneller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke-width="2.3"/></svg></button>
+   <div class="tempoPop" id="tempoPop" hidden>
+      <label for="slider">Tempo</label><output id="showBpm" for="slider">80 BPM</output>
+      <input id="slider" type="range" min="40" max="160" value="80" step="1">
+      <div><button data-tempo="50">50</button><button data-tempo="65">65</button><button data-tempo="80">80</button><button data-tempo="110">110</button><button data-tempo="140">140</button></div>
+   </div>
+   </div>
+   <div class="options">
+    <button id="click" aria-pressed="false" title="Metronom ein- oder ausschalten" aria-label="Metronom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h5l5 18H4L9 3Z"/><path d="M11 17 20 4M8 17h7"/><path d="m15 7 3 2" stroke-width="3"/></svg><span>Metronom</span></button>
+    <button id="loop" aria-pressed="false" title="Den aktuellen Takt wiederholen" aria-label="Takt wiederholen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5 20.5 6 17 9.5M20.5 6H7a4 4 0 0 0-4 4v2m4 9.5L3.5 18 7 14.5M3.5 18H17a4 4 0 0 0 4-4v-2"/></svg><span>Takt üben</span></button>
+   </div>
+ </div>
+ <div class="timebar">
+   <span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="1" value="0" step="0.05" aria-label="Position im Lied">
+   <span id="duration">0:00</span><span id="whichRound"></span>
+ </div>
+ <button type="button" id="smallLive" aria-controls="fingerView" aria-label="Griffbrett einblenden" aria-expanded="false"><span id="smallBar"></span><b id="smallNote"></b><span id="smallChord"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="fingerView" hidden aria-hidden="true"></div>
+</section>
+<div id="error" role="alert" hidden></div>
+<div class="layout">
+ <div class="sheets">
+   <section class="panel sheet" id="melody">
+    <div class="sheetHead"><h2>Melodie</h2><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 12.5V6.2a1.55 1.55 0 0 1 3.1 0v5.3-1.1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 .1v3.2c0 3.2-2.1 5.8-5.2 5.8H13c-2.7 0-3.85-1.8-5.1-3.4l-3.4-4.3c-1.3-1.6.7-3.1 2-2l1.7 1.4Z"/><path d="M5.2 8a5 5 0 1 1 9.4-2"/></svg><span>Tippe auf eine Zahl, um den Ton zu hören.</span></p></div>
+    <div id="melRows" class="score" aria-label="Melodie mit Akkordwechseln"></div>
+    <div class="legend"><span><b>0</b>Leere Saite</span><span><b>B</b>H-Saite</span><span id="ending"><b class="circle"></b>Schlusston</span></div>
+   </section>
+   <section class="panel sheet" id="chordSheet">
+    <div class="sheetHead"><h2>Begleitung</h2><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 12.5V6.2a1.55 1.55 0 0 1 3.1 0v5.3-1.1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 .1v3.2c0 3.2-2.1 5.8-5.2 5.8H13c-2.7 0-3.85-1.8-5.1-3.4l-3.4-4.3c-1.3-1.6.7-3.1 2-2l1.7 1.4Z"/><path d="M5.2 8a5 5 0 1 1 9.4-2"/></svg><span>Tippe auf einen Akkord, um ihn zu hören.</span></p></div>
+    <div id="accRows" class="score" aria-label="Akkorde als Tabulatur"></div>
+    <div class="legend"><span><b>×</b>Saite auslassen</span><span><b>0</b>Leere Saite</span><span id="strumming"></span></div>
+   </section>
+ </div>
+ <aside>
+  <section class="panel live">
+   <div class="liveTitle"><h2>Griffbrett</h2><span id="barLabel"></span></div>
+   <div id="neck" aria-hidden="true"></div>
+   <div class="noteDisplay"><strong id="noteLabel"></strong><div id="beat" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="panel chordPanel">
+   <h2>Akkorde</h2>
+   <div id="grids" role="group" aria-label="Akkorde einzeln anhören"></div>
+   <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>Tippe auf einen Griff, um ihn zu hören.</span></p>
+  </section>
+  <section class="tip">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5 20.5 6 17 9.5M20.5 6H7a4 4 0 0 0-4 4v2m4 9.5L3.5 18 7 14.5M3.5 18H17a4 4 0 0 0 4-4v-2"/></svg></div>
+   <p id="tip"></p>
+  </section>
+ </aside>
+</div>
+</div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="guideHead"><h2 id="guideTitle">So liest du die Tabs</h2><button class="icon" id="dismiss" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <section><h3>Welche Saite?</h3><p>Jede Linie ist eine Saite. Oben ist die dünne e-Saite, unten die dicke E-Saite. Die B-Saite heißt auf Deutsch auch H-Saite.</p></section>
+ <section><h3>Welcher Bund?</h3><p>Eine <strong>2</strong> auf der D-Linie bedeutet, dass du die D-Saite im zweiten Bund drückst. Bei <strong>0</strong> spielst du die Saite leer. Ein <strong>×</strong> heißt, dass du die Saite auslässt.</p></section>
+ <section><h3>So geht’s los</h3><p id="intro"></p></section>
+ <section><h3>Die Akkorde greifen</h3><p>Bei der Begleitung spielst du die Zahlen übereinander als Akkord. In den kleinen Griffbildern steht 1 für den Zeigefinger, 2 für den Mittelfinger und 3 für den Ringfinger.</p></section>
+ <section><h3>Einen Takt üben</h3><p>Ziehe den Regler zur gewünschten Stelle, schalte „Takt üben“ ein und drücke auf Play. Mit dem Minus kannst du das Tempo senken. Ein erneuter Tipp auf „Takt üben“ lässt das Lied weiterlaufen.</p></section>
+ <div class="shortcuts">Leertaste für Start und Pause · Pos1 für den Anfang</div>
+</dialog>
+<noscript>Zum Üben aktiviere bitte JavaScript.</noscript>
+</body></html>

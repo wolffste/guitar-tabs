@@ -1,0 +1,27 @@
+{
+  "title": "Bella Ciao",
+  "key": "a-Moll",
+  "bpm": 80,
+  "meter": [4, 4],
+  "pdf": "Bella-Ciao-Gitarre.pdf",
+  "cover": "hills.svg",
+  "rounds": 2,
+  "omitLast": 4,
+  "intro": "Der Auftakt beginnt mit einer Achtelpause. Spiele dann D im 2. Bund, G im 2. Bund und die leere B-Saite.",
+  "tip": "Spiele in der ersten Runde die drei letzten Töne mit und springe zu Takt 1. In der zweiten Runde endet das Lied auf der eingekreisten 2.",
+  "strumming": "Schlage auf 1 und 3 an. Stehen zwei Griffe im Takt, wechsle auf 3.",
+  "chordNames": {"Am": "a-Moll", "E": "E-Dur", "Dm": "d-Moll"},
+  "shapes": {"Am": "x02210", "E": "022100", "Dm": "xx0231"},
+  "fingers": {"Am": "--231-", "E": "-231--", "Dm": "---231"},
+  "pickup": [["r", 1], ["D2", 1], ["G2", 1], ["B0", 1]],
+  "bars": [
+    {"notes": [["B1", 1], ["G2", 3], ["r", 1], ["D2", 1], ["G2", 1], ["B0", 1]], "chords": ["Am", "E"]},
+    {"notes": [["B1", 1], ["G2", 3], ["r", 1], ["D2", 1], ["G2", 1], ["B0", 1]], "chords": ["Am", "E"]},
+    {"notes": [["B1", 2], ["B0", 1], ["G2", 1], ["B1", 2], ["B0", 1], ["G2", 1]], "chords": ["Am"]},
+    {"notes": [["e0", 2], ["e0", 2], ["e0", 2], ["B3", 1], ["e0", 1]], "chords": ["E"]},
+    {"notes": [["e1", 1], ["e1", 3], ["r", 1], ["e1", 1], ["e0", 1], ["B3", 1]], "chords": ["Dm"]},
+    {"notes": [["e1", 1], ["e0", 3], ["r", 1], ["e0", 1], ["B3", 1], ["B1", 1]], "chords": ["Am"]},
+    {"notes": [["B0", 2], ["e0", 2], ["B1", 2], ["B0", 2]], "chords": ["E"]},
+    {"notes": [["G2", 4], ["r", 1], ["D2", 1], ["G2", 1], ["B0", 1]], "chords": ["Am", "E"]}
+  ]
+}
